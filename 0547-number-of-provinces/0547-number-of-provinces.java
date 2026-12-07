@@ -1,21 +1,14 @@
 class Solution {
-    public void bfs(List<List<Integer>> adjlist, int source, boolean[] visited){
-     
-     Queue<Integer> q = new LinkedList<>();
-     q.add(source);
-     visited[source] = true;
+    public void dfs(List<List<Integer>> adjlist, int src, boolean[] visited) {
 
-     while(!q.isEmpty()){
-        int curr = q.remove();
+        visited[src] = true;
 
-        for(int neigh : adjlist.get(curr)){
-            if(!visited[neigh]){
+        for (int neigh : adjlist.get(src)) {
+            if (!visited[neigh]) {
                 visited[neigh] = true;
-                q.add(neigh);
+                dfs(adjlist, neigh, visited);
             }
         }
-     }
-
 
     }
 
@@ -23,30 +16,30 @@ class Solution {
         int V = isConnected.length;
         List<List<Integer>> adjlist = new ArrayList<>();
 
-        for(int i=0; i< V; i++){
+        for (int i = 0; i < V; i++) {
             adjlist.add(new ArrayList<>());
         }
 
-        for(int i=0; i< V; i++){
-            for(int j=0; j <V; j++){
-                if(isConnected[i][j] == 1 && i != j){
+        for (int i = 0; i < V; i++) {
+            for (int j = 0; j < V; j++) {
+                if (isConnected[i][j] == 1 && i != j) {
                     adjlist.get(i).add(j);
                 }
             }
         }
 
-        boolean[] visited = new boolean[V+1];
-        int count =0;
+        boolean[] visited = new boolean[V + 1];
+        int count = 0;
 
-        for(int i=0; i< V; i++){
-            if(!visited[i]){
+        for (int i = 0; i < V; i++) {
+            if (!visited[i]) {
                 count++;
-                bfs(adjlist, i, visited);
+                dfs(adjlist, i, visited);
             }
         }
 
         return count;
-        
+
     }
 }
 
