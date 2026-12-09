@@ -1,9 +1,9 @@
 class Solution {
   public boolean bfs(ArrayList<ArrayList<Integer>> adjlist, boolean[] visited,
-                     int src) {
+                     int src , int par) {
 
     Queue<int[]> q = new LinkedList<>();
-    q.add(new int[] {src, -1});
+    q.add(new int[] {src, par});
     visited[src] = true;
 
     while (!q.isEmpty()) {
@@ -33,7 +33,7 @@ class Solution {
     for (int i = 0; i < v; i++) {
       if (!visited[i]) {
           
-        if (bfs(adj, visited, i)) {
+        if (bfs(adj, visited, i,-1)) {
           return true;
         }
       }
