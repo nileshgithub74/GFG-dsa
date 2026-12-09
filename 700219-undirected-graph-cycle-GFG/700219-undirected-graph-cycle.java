@@ -3,7 +3,7 @@ class Solution {
                      int src) {
 
     Queue<int[]> q = new LinkedList<>();
-    q.add(new int[]{src, -1});
+    q.add(new int[] {src, -1});
     visited[src] = true;
 
     while (!q.isEmpty()) {
@@ -32,7 +32,10 @@ class Solution {
     boolean[] visited = new boolean[v + 1];
     for (int i = 0; i < v; i++) {
       if (!visited[i]) {
-        return bfs(adj, visited, i);
+          
+        if (bfs(adj, visited, i)) {
+          return true;
+        }
       }
     }
     return false;
