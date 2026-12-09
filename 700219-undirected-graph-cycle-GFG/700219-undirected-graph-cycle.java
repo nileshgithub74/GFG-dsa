@@ -1,27 +1,20 @@
 class Solution {
   public boolean bfs(ArrayList<ArrayList<Integer>> adjlist, boolean[] visited,
-                     int src , int par) {
-
-    Queue<int[]> q = new LinkedList<>();
-    q.add(new int[] {src, par});
-    visited[src] = true;
-
-    while (!q.isEmpty()) {
-      int[] curr = q.remove();
-
-      int node = curr[0];
-      int parent = curr[1];
-
-      for (int neigh : adjlist.get(node)) {
-        if (neigh == parent) {
-          continue;
-        } else if (visited[neigh] && neigh != parent) {
-          return true;
-        } else {
-          visited[neigh] = true;
-          q.add(new int[] {neigh, node});
+                     int src , int parent) {
+                visited[src] = true;
+                
+    for(int neigh : adjlist.get(src)){
+        
+        if(neigh == parent){
+            continue;
+        }else if(visited[neigh]  && neigh != parent){
+            return true;
+        }else {
+            if(bfs(adjlist, visited, neigh, src)){
+                return true;
+            }
         }
-      }
+        
     }
     return false;
   }
