@@ -7,7 +7,7 @@ class Solution {
 
     Arrays.fill(dist, Integer.MAX_VALUE);
 
-    Queue<int[]> q = new LinkedList<>();
+    Queue<int[]> q = new PriorityQueue<>((a,b)-> Integer.compare(a[1], b[1]));
     q.add(new int[] {src, 0});
     dist[src] = 0;
 
