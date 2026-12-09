@@ -9,6 +9,7 @@ class Solution {
 
     Queue<int[]> q = new LinkedList<>();
     q.add(new int[] {src, 0});
+    dist[src] = 0;
 
     while (!q.isEmpty()) {
 
@@ -18,7 +19,7 @@ class Solution {
       int distance = curr[1];
 
       if (node == dest) {
-        return dist[node];
+        return distance;
       }
 
       for (int neigh : adj.get(node)) {
