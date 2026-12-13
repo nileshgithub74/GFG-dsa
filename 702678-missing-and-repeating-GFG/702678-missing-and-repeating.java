@@ -1,39 +1,54 @@
 class Solution {
     ArrayList<Integer> findTwoElement(int arr[]) {
-        // code here
+        // code hereg
+        int n = arr.length;
         
-        int n  = arr.length;
-        int sum =0;
-       
-      
-        HashSet<Integer> set = new HashSet<>();
-        int rep =0;
-        int max = Integer.MIN_VALUE;
+        int xor =0;
         
-        for(int x : arr){
-           
-            if(set.contains(x)){
-                rep =  x;
-                
-            }
-            
-            set.add(x);
+        for(int i=0; i < n; i++){
+            xor ^= arr[i];
+            xor ^= (i+1);
         }
         
-       int missing =0;
+        // right most set bits
+        int bits = xor ^ -xor;
         
-        for(int i= 1; i <= n; i++){
-            if(!set.contains(i)){
-                missing =i;
+        int group0 =0;
+        int group1 =0;
+        
+        for(int i=0; i< n; i++){
+            
+            if( (arr[i] & bits) == 0){
+                group0 = group0 ^ arr[i];
+            }else{
+                group1 ^= arr[i];
+            }
+            
+            
+            if( ((i+1)  & bits) == 0){
+              group0 = group0 ^ (i+1);
+            }else{
+                group1 ^= (i+1);
+            }
+        }
+        
+        int rep =0;
+        int missing =0;
+        
+        for(int x : arr){
+            if(x == group0){
+                
+                rep = group0;
+                missing = group1;
+                break;
+            }else{
+                missing = group0;
+                rep = group1;
                 break;
             }
         }
-       
-       
-       
         
         return new ArrayList<>(List.of(rep, missing));
-        
         
         
     }
