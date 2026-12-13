@@ -6,7 +6,7 @@ class Solution {
         ArrayList<Integer> list = new ArrayList<>();
         
         for(int i= n-1; i>=0 ; i--){
-            if(arr[i] > max){
+            if(arr[i] >= max){
                 max = arr[i];
                 list.add(arr[i]);
             }
