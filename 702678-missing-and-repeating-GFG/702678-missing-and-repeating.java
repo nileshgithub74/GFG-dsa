@@ -1,56 +1,58 @@
+
 class Solution {
     ArrayList<Integer> findTwoElement(int arr[]) {
-        // code hereg
+
         int n = arr.length;
-        
-        int xor =0;
-        
-        for(int i=0; i < n; i++){
+
+        int xor = 0;
+
+        for(int i = 0; i < n; i++){
             xor ^= arr[i];
-            xor ^= (i+1);
+            xor ^= (i + 1);
         }
-        
-        // right most set bits
-        int bits = xor ^ -xor;
-        
-        int group0 =0;
-        int group1 =0;
-        
-        for(int i=0; i< n; i++){
-            
-            if( (arr[i] & bits) == 0){
-                group0 = group0 ^ arr[i];
+
+        // Rightmost set bit
+        int bits = xor & -xor;
+
+        int group0 = 0;
+        int group1 = 0;
+
+        for(int i = 0; i < n; i++){
+
+            if((arr[i] & bits) == 0){
+                group0 ^= arr[i];
             }else{
                 group1 ^= arr[i];
             }
-            
-            
-            if( ((i+1)  & bits) == 0){
-              group0 = group0 ^ (i+1);
+
+            if(((i + 1) & bits) == 0){
+                group0 ^= (i + 1);
             }else{
-                group1 ^= (i+1);
+                group1 ^= (i + 1);
             }
         }
-        
-        int rep =0;
-        int missing =0;
-        
+
+        int rep = 0;
+        int missing = 0;
+
+        boolean found = false;
+
         for(int x : arr){
             if(x == group0){
-                
-                rep = group0;
-                missing = group1;
-                break;
-            }else{
-                missing = group0;
-                rep = group1;
+                found = true;
                 break;
             }
         }
-        
+
+        if(found){
+            rep = group0;
+            missing = group1;
+        }else{
+            rep = group1;
+            missing = group0;
+        }
+
         return new ArrayList<>(List.of(rep, missing));
-        
-        
     }
 }
 
